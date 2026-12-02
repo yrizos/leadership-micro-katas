@@ -97,3 +97,62 @@ Applies to the hooks in `.pre-commit-config.yaml` and the `make fix` and `make l
 
 - Fix everything that can be fixed in pre-commit. A hook that can fix a problem fixes it, and still stops the commit if errors remain that it cannot fix.
 - Add every fixing hook to `make fix` and every check-only hook to `make lint`, so both can also run manually.
+
+## Make Routes
+
+Applies to the targets in the `Makefile`. Run a target only when the user asked for it or Verification requires it.
+
+| Action | Command |
+| --- | --- |
+| List the targets | `make help` |
+| Validate kata metadata and format | `make check` |
+| Regenerate the README kata table | `make readme` |
+| Fix whitespace, line endings and final newlines, and regenerate the README kata table | `make fix` |
+| Run all linters | `make lint` |
+| Serve the site locally | `make site` |
+| Build the site and its PDF | `make pdf` |
+| Remove the site build output | `make clean` |
+| Install or remove the Git hooks | `make hooks-install`, `make hooks-uninstall` |
+
+## Verification
+
+Applies to every change an agent makes. Running these checks is part of the change and needs no extra request.
+
+| Change | Check |
+| --- | --- |
+| Files in `katas/` | `make check`, and `make readme` when a kata is added, removed, renamed or retitled, or its `behavior` changes |
+| Files in `examples/` | `make lint` |
+| `Makefile`, `.pre-commit-config.yaml`, `scripts/` or `.github/` | `make lint` |
+| Files in `site/` | `make pdf` |
+
+- Read changed files back from disk. The filesystem is the source of truth, not the chat history.
+- Run `make fix` before declaring work complete.
+
+## Generated Output
+
+Applies to files that a build or a `make` target writes. Never edit them by hand. Change the source and run the target again.
+
+- `site/public/` and `site/resources/`, written by Hugo through `make site` and `make pdf`.
+- The kata table in `README.md` between `<!-- BEGIN KATAS -->` and `<!-- END KATAS -->`, written by `make readme` from the kata files.
+
+## Enforced Elsewhere
+
+Applies to rules that a check already enforces. The check is the source of truth, so this file does not repeat them.
+
+| Rule | Enforced by |
+| --- | --- |
+| Kata `number` matches the filename prefix and is unique, `behavior` and `date` are filled in, and there is 1 H1 and 1 bold closing principle | `make check`, which runs `scripts/check-katas.awk`. The `branch-and-kata-check` hook also runs it on a topic branch when kata files are staged |
+| Kata front matter has only `number`, `behavior` and `date`, and example front matter has only `kata` and `description` | The `kata-front-matter-fields` and `example-front-matter-fields` hooks |
+| Branch names follow `type/description` | The `branch-and-kata-check` hook, which runs `scripts/check-branch-and-katas.sh` |
+| Commit subjects use an allowed Conventional Commits type, stay within 72 characters and avoid vague wording | The `gitlint` hook, configured in `.gitlint` |
+| Trailing whitespace, final newlines and mixed line endings | The `trailing-whitespace`, `end-of-file-fixer` and `mixed-line-ending` hooks |
+| Merge conflict markers, case conflicts, large files, private keys and secrets | The `check-merge-conflict`, `check-case-conflict`, `check-added-large-files`, `detect-private-key` and `gitleaks` hooks |
+| Invalid YAML and TOML, and Makefile, shell script and workflow problems | The `check-yaml`, `check-toml`, `checkmake`, `shellcheck` and `actionlint` hooks |
+
+## Skills and Agents
+
+Applies to the skills in `.claude/skills/` and the agents in `.claude/agents/` that the repository checks in.
+
+- `write-example`: any change to a file in `examples/`.
+- `commit`: before any commit.
+- `kata-reviewer` agent: review of kata and example files. Run it only when the user asks.
