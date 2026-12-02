@@ -541,6 +541,10 @@ h2 {
   .page-hero .hero {
     margin-top: -1.25rem;
   }
+
+  .hero-title {
+    text-wrap: wrap;
+  }
 }
 
 .page-hero .hero-panel {
