@@ -182,8 +182,8 @@ Vary sentence length naturally and combine related thoughts into complete senten
 
 Also:
 
-- Every paragraph has 2 or 3 sentences. Avoid one-sentence paragraphs, and use at most one per section, for emphasis and clarity, such as the sentence that introduces what someone could write. Lines of dialogue are exempt.
-- Every paragraph does 1 or 2 jobs at most. Never use a comma or a connector such as "and" or "so" to fit more jobs into its sentences.
+- Every paragraph develops one connected thought. Avoid one-sentence paragraphs, and use them only for emphasis and clarity, such as the sentence that introduces what someone could write. Lines of dialogue are exempt.
+- Never use a comma or a connector such as "and" or "so" to fit more jobs into a paragraph's sentences.
 - Never write monotonous paragraphs. Consecutive paragraphs of the same length are not allowed.
 - Use prose only where it fits.
 - Use a mix of prose, lists, and other formats.

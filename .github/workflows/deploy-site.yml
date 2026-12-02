@@ -38,7 +38,7 @@ jobs:
         with:
           python-version: "3.x"
       - name: Install WeasyPrint
-        run: pip install weasyprint
+        run: pip install weasyprint==70.0
       - id: pages
         uses: actions/configure-pages@v6
       - name: Build

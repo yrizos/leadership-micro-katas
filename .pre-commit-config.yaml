@@ -1,5 +1,6 @@
 minimum_pre_commit_version: "3.2.0"
 default_install_hook_types: [pre-commit, commit-msg, pre-push]
+default_stages: [pre-commit]
 exclude: ^site/(static/fonts|assets/icons)/
 repos:
   - repo: local
@@ -39,12 +40,17 @@ repos:
     hooks:
       - id: trailing-whitespace
         args: [--markdown-linebreak-ext=md]
+        stages: [pre-commit]
       - id: end-of-file-fixer
+        stages: [pre-commit]
       - id: mixed-line-ending
         args: [--fix=lf]
       - id: check-merge-conflict
+        args: [--assume-in-merge]
       - id: check-case-conflict
       - id: check-added-large-files
+        args: [--enforce-all]
+        stages: [pre-commit]
       - id: check-yaml
       - id: check-toml
       - id: detect-private-key
@@ -52,6 +58,11 @@ repos:
     rev: 83d9cd684c87d95d656c1458ef04895a7f1cbd8e # frozen: v8.30.1
     hooks:
       - id: gitleaks
+      - id: gitleaks
+        alias: gitleaks-history
+        entry: gitleaks git --redact --verbose
+        pass_filenames: false
+        stages: [manual]
   - repo: https://github.com/mrtazz/checkmake
     rev: 59931d556f8f5cf4fbacf2c8390a8122ef7a881d # frozen: v0.3.2
     hooks:

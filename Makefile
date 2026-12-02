@@ -44,17 +44,18 @@ fix: tools-check readme ## Fix trailing whitespace and line endings, and regener
 .PHONY: lint
 lint: ## Run all linters and report problems
 	@status=0; \
-	for h in check-merge-conflict check-case-conflict check-added-large-files check-yaml check-toml detect-private-key gitleaks kata-front-matter-fields example-front-matter-fields checkmake shellcheck actionlint; do pre-commit run $$h --all-files || status=1; done; \
+	for h in check-merge-conflict check-case-conflict check-added-large-files check-yaml check-toml detect-private-key kata-front-matter-fields example-front-matter-fields checkmake shellcheck actionlint; do pre-commit run $$h --all-files || status=1; done; \
+	pre-commit run --hook-stage manual gitleaks-history --all-files || status=1; \
 	$(MAKE) -s check || status=1; \
 	exit $$status
 
 .PHONY: readme
 readme: ## Regenerate the README kata table
-	@tmp=$$(mktemp); \
+	@set -e; tmp=$$(mktemp); trap 'rm -f "$$tmp" README.md.tmp' EXIT; \
 	awk -f scripts/kata-table.awk $(KATAS) > "$$tmp"; \
-	awk -v tablefile="$$tmp" -f scripts/splice-readme.awk README.md > README.md.tmp && mv README.md.tmp README.md && \
-	if [ -t 1 ]; then printf 'README.md  \033[32m✓\033[0m\n'; else printf 'README.md  ✓\n'; fi; \
-	rm -f "$$tmp"
+	awk -v tablefile="$$tmp" -f scripts/splice-readme.awk README.md > README.md.tmp; \
+	mv README.md.tmp README.md; \
+	if [ -t 1 ]; then printf 'README.md  \033[32m✓\033[0m\n'; else printf 'README.md  ✓\n'; fi
 
 .PHONY: site
 site: TOOLS := hugo

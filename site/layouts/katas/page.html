@@ -5,15 +5,12 @@
 {{- $steps := index (findRE `(?s)<ul>.*?</ul>` $body 1) 0 | replaceRE `<ul>` `<ol role="list">` | replaceRE `</ul>` `</ol>` }}
 {{- $principle := index (findRESubmatch `(?s)<p><strong>(.*?)</strong></p>` $body 1) 0 1 }}
 {{- if not (findRE `[.!?]\s` $principle) }}{{ $principle = strings.TrimSuffix "." $principle }}{{ end }}
-{{- $prev := "" }}
-{{- $next := "" }}
 {{- $katas := (site.GetPage "/katas").Pages.ByParam "number" }}
-{{- range $katas }}
-  {{- if eq .Params.number (sub $.Params.number 1) }}{{ $prev = . }}{{ end }}
-  {{- if eq .Params.number (add $.Params.number 1) }}{{ $next = . }}{{ end }}
-{{- end }}
-{{- if not $prev }}{{ $prev = index (last 1 $katas) 0 }}{{ end }}
-{{- if not $next }}{{ $next = index $katas 0 }}{{ end }}
+{{- $count := len $katas }}
+{{- $i := 0 }}
+{{- range $j, $k := $katas }}{{ if eq $k.Params.number $.Params.number }}{{ $i = $j }}{{ end }}{{ end }}
+{{- $prev := index $katas (mod (add $i (sub $count 1)) $count) }}
+{{- $next := index $katas (mod (add $i 1) $count) }}
 <div class="kata">
   <div class="page-hero">{{ partial "hero.html" (dict
     "label" (printf "Kata %03d" .Params.number)
