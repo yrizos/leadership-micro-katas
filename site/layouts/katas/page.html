@@ -15,12 +15,12 @@
 {{- if not $prev }}{{ $prev = index (last 1 $katas) 0 }}{{ end }}
 {{- if not $next }}{{ $next = index $katas 0 }}{{ end }}
 <div class="kata">
-  {{ partial "hero.html" (dict
+  <div class="page-hero">{{ partial "hero.html" (dict
     "label" (printf "Kata %03d" .Params.number)
     "heading" (index (findRESubmatch $heading .RawContent 1) 0 1)
     "intro" (printf `<p>%s</p>` .Params.behavior)
     "panel" (printf `<p class="eyebrow">Your move</p>%s<div class="kata-steps">%s</div><p class="kata-principle"><strong>%s</strong></p>` $trigger $steps $principle)
-  ) }}
+  ) }}</div>
   {{- with site.GetPage (printf "/examples/%s" .File.ContentBaseName) }}
   <section class="kata-example" aria-labelledby="example">
     <p class="eyebrow">Example</p>
