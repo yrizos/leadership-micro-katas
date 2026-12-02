@@ -4,8 +4,8 @@
 <article>
   {{- $paras := findRE `(?s)<p>.*?</p>` (index $intro 1) }}
   {{- $heading := index (last 1 $paras) 0 | replaceRE `</?p>` "" }}
-  {{- $panel := delimit (first (sub (len $paras) 1) $paras) "\n" }}
-  {{ partial "hero.html" (dict "label" .Title "heading" $heading "panel" $panel) }}
+  {{- $lead := delimit (first (sub (len $paras) 1) $paras) "\n" }}
+  <div class="page-hero">{{ partial "hero.html" (dict "label" .Title "heading" $heading "intro" $lead) }}</div>
   {{ range after 1 $parts }}
   {{ $section := split . "</h2>" }}
   {{ $id := index (findRESubmatch `id="([^"]+)"` (index $section 0) 1) 0 1 }}

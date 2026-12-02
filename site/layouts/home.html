@@ -1,6 +1,6 @@
 {{ define "main" }}
 {{ $katas := sort (site.GetPage "/katas").Pages "Params.number" }}
-{{ partial "hero.html" (dict
+<div class="page-hero">{{ partial "hero.html" (dict
   "label" "Deliberate Practice for Technical Leaders"
   "heading" "Short exercises for everyday technical leadership"
   "intro" `<p>A kata is a small prepared response to a moment that keeps showing up.</p>
@@ -12,7 +12,7 @@
 <li><strong>Practice It</strong> Follow the steps whenever the triggering situation arises.</li>
 <li><strong>Reflect and Repeat</strong> Note what happened, what you did, and what you would change.</li>
 </ol>`
-) }}
+) }}</div>
 <section class="katas">
   <div class="anchored-heading"><h2 id="katas">The Katas</h2> <a class="page-anchor" href="#katas" aria-label="Link to The Katas">#</a></div>
   <table role="table">
