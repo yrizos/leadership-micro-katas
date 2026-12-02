@@ -33,7 +33,7 @@ enableRobotsTXT = true
 
 [[menus.main]]
   name = 'Katas'
-  url = '/#katas'
+  url = '/'
   weight = 5
 [[menus.main]]
   name = 'About'
