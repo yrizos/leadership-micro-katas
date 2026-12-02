@@ -783,6 +783,8 @@ h2 {
 .kata-story code {
   padding: 0.15em 0.45em;
   background: var(--color-stone);
+  border: 1px solid var(--color-stone-dark);
+  border-radius: 0.25em;
   font-family: var(--font-mono);
   font-size: 0.925rem;
   overflow-wrap: anywhere;
