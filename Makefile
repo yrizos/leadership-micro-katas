@@ -6,6 +6,7 @@ HUGO_VERSION := 0.169.0
 KATAS := katas/[0-9][0-9][0-9]-*.md
 PORT ?= 1313
 BASE_URL ?=
+TOOLS ?=
 
 .PHONY: help
 help:
@@ -14,10 +15,14 @@ help:
 .PHONY: tools-check
 tools-check:
 	@missing=; \
-	for tool in hugo weasyprint pre-commit; do \
+	for tool in $(TOOLS); do \
 		command -v $$tool >/dev/null 2>&1 || missing="$$missing $$tool"; \
 	done; \
-	if [ -n "$$missing" ]; then echo "Missing required tools:$$missing" >&2; exit 1; fi
+	if [ -n "$$missing" ]; then echo "Missing required tools:$$missing" >&2; exit 1; fi; \
+	case " $(TOOLS) " in *" hugo "*) \
+		have=$$(hugo version | sed -n 's/^hugo v\([0-9.]*\).*/\1/p'); \
+		[ "$$have" = "$(HUGO_VERSION)" ] || echo "Warning: Hugo $$have is installed, HUGO_VERSION is $(HUGO_VERSION)" >&2 ;; \
+	esac
 
 # Validate the kata frontmatter contract that readme and downstream
 # consumers rely on: number present and matching the filename prefix,
@@ -28,6 +33,7 @@ check: ## Validate kata metadata and format
 	@awk -f scripts/check-katas.awk $(KATAS)
 
 .PHONY: fix
+fix: TOOLS := pre-commit
 fix: tools-check readme ## Fix trailing whitespace and line endings, and regenerate the README kata table
 	@status=0; \
 	pre-commit run trailing-whitespace --all-files || status=1; \
@@ -51,6 +57,7 @@ readme: ## Regenerate the README kata table
 	rm -f "$$tmp"
 
 .PHONY: site
+site: TOOLS := hugo
 site: tools-check ## Run the Hugo site locally (PORT=1313)
 	hugo server --source site --port $(PORT)
 
@@ -58,6 +65,7 @@ site: tools-check ## Run the Hugo site locally (PORT=1313)
 # the print page so it is not published. Pass BASE_URL to override
 # the baseURL in site/hugo.toml.
 .PHONY: pdf
+pdf: TOOLS := hugo weasyprint
 pdf: tools-check ## Build the site and its PDF
 	hugo --source site --minify $(if $(BASE_URL),--baseURL "$(BASE_URL)")
 	weasyprint --pdf-variant pdf/a-3a --custom-metadata site/public/print.html site/public/leadership-micro-katas.pdf
