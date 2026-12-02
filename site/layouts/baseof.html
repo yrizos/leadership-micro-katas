@@ -17,7 +17,7 @@
   <link rel="icon" href="{{ "favicon-32.png" | relURL }}" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="{{ "apple-touch-icon.png" | relURL }}">
   <link rel="manifest" href="{{ "site.webmanifest" | relURL }}">
-  <link rel="preload" href="{{ "fonts/Inter.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ "fonts/source-sans-3-latin-wght-normal.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
   <link rel="canonical" href="{{ .Permalink }}">
   {{- $description := .Description }}
   {{- if .IsHome }}{{ $description = "A kata is a small prepared response to a moment that keeps showing up. The trigger arrives, you give it 10 to 15 minutes, you write something down, and you carry on with the day. No workshop, no coach, no permission needed." }}{{ end }}
@@ -41,7 +41,7 @@
   <meta name="twitter:card" content="summary">
   {{- end }}
   {{ with site.Home.OutputFormats.Get "rss" }}<link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="{{ site.Title }}">{{ end }}
-  <meta name="theme-color" content="#FAF7F0">
+  <meta name="theme-color" content="#E5E1DB">
   {{ with resources.Get "css/main.css" }}
     {{ if hugo.IsProduction }}
       {{ with . | minify | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous">{{ end }}
@@ -64,32 +64,44 @@
   <script type="application/ld+json">{{ $ld | jsonify | safeJS }}</script>
   {{- end }}
 </head>
-<body>
+<body{{ if eq .Kind "404" }} class="not-found-page"{{ end }}>
   <a class="skip-link" href="#main">Skip to content</a>
   {{- if ne .Kind "404" }}
-  <header class="site-header">
-    <a class="site-title" href="{{ site.Home.RelPermalink }}"><img src="{{ "icon-192.png" | relURL }}" alt="" width="50" height="50">{{ site.Title }}</a>
-    <details class="site-menu">
-      <summary aria-label="Menu"></summary>
-      <nav class="site-nav" aria-label="Main">
-        {{ range site.Menus.main }}
-        {{- $active := or ($.IsMenuCurrent "main" .) (and (eq .Name "Katas") (or $.IsHome (eq $.Type "katas"))) }}
-        <a{{ if $active }} class="active" aria-current="page"{{ end }} href="{{ .URL }}">{{ .Name }}</a>
-        {{ end }}
-      </nav>
-    </details>
-  </header>
-  {{- end }}
-  <main id="main">
-    {{ block "main" . }}{{ end }}
+  <div class="site">
+    <header class="site-header">
+      <div class="site-header-inner">
+        <a class="site-title" href="{{ site.Home.RelPermalink }}"><img src="{{ "icon-192.png" | relURL }}" alt="" width="50" height="50">{{ site.Title }}</a>
+        <nav class="site-nav" aria-label="Main">
+          {{ range site.Menus.main }}
+          {{- $active := or ($.IsMenuCurrent "main" .) (and (eq .Name "Katas") (or $.IsHome (eq $.Type "katas"))) }}
+          <a{{ if $active }} aria-current="page"{{ end }} href="{{ .URL }}">{{ .Name }}</a>
+          {{ end }}
+        </nav>
+      </div>
+    </header>
+    <main class="site-main" id="main" tabindex="-1">
+      <div class="container">
+        {{ block "main" . }}{{ end }}
+      </div>
+    </main>
+    <aside class="site-aside" aria-label="Links">
+      <div class="site-aside-inner">
+        <section>
+          <h2 class="label">Links</h2>
+          <ul class="aside-list" role="list">
+            <li><a class="external" href="{{ site.Params.github }}">{{ partial "icon.html" "github" }}GitHub</a></li>
+            {{ with site.Home.OutputFormats.Get "json" }}<li><a href="{{ .RelPermalink }}">{{ partial "icon.html" "json" }}JSON</a></li>{{ end }}
+            <li><a href="{{ "leadership-micro-katas.pdf" | relURL }}">{{ partial "icon.html" "file" }}PDF</a></li>
+            <li><a class="external" rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">{{ partial "icon.html" "creativecommons" }}CC BY-SA 4.0</a></li>
+          </ul>
+        </section>
+      </div>
+    </aside>
+  </div>
+  {{- else }}
+  <main id="main" tabindex="-1">
+    {{ template "main" . }}
   </main>
-  {{- if ne .Kind "404" }}
-  <footer class="site-footer">
-    <a class="external" href="{{ site.Params.github }}">{{ partial "icon.html" "github" }}GitHub</a>
-    {{ with site.Home.OutputFormats.Get "json" }}<a href="{{ .RelPermalink }}">{{ partial "icon.html" "json" }}JSON</a>{{ end }}
-    <a href="{{ "leadership-micro-katas.pdf" | relURL }}">{{ partial "icon.html" "file" }}PDF</a>
-    <a class="external" rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">{{ partial "icon.html" "creativecommons" }}CC BY-SA 4.0</a>
-  </footer>
   {{- end }}
   {{ if hugo.IsProduction }}
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "344b3de3edfa492ba17622e542e721f7"}'></script><!-- End Cloudflare Web Analytics -->
