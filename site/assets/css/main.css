@@ -539,7 +539,7 @@ h2 {
   }
 
   .page-hero .hero {
-    margin-top: -1.25rem;
+    margin-top: calc(-1.25rem - 1px);
   }
 
   .hero-title {
