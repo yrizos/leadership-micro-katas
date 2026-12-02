@@ -1,40 +1,9 @@
-# Auto-detect text files and normalize line endings
-* text=auto
+# Normalize text files to LF on every platform, and let Git detect binary files
+* text=auto eol=lf
 
-# Explicit text files
+# Markdown diffs
 *.md          text diff=markdown
 *.mdc         text diff=markdown
-*.json        text
-*.yml         text
-*.yaml        text
-LICENSE       text
-Makefile      text
-*.html        text
-*.toml        text
-*.css         text
-*.js          text
-*.svg         text
-
-# Force LF on files that break with CRLF
-*.sh          text eol=lf
-
-# Binary files
-*.png         binary
-*.jpg         binary
-*.jpeg        binary
-*.gif         binary
-*.ico         binary
-*.webp        binary
-*.woff        binary
-*.woff2       binary
-*.pdf         binary
-*.zip         binary
-*.gz          binary
-*.tar         binary
-*.exe         binary
-*.dll         binary
-*.so          binary
-*.dylib       binary
 
 # Symlinks
 CLAUDE.md     symlink

@@ -31,13 +31,14 @@ check: ## Validate kata metadata and format
 fix: tools-check readme ## Fix trailing whitespace and line endings, and regenerate the README kata table
 	@status=0; \
 	pre-commit run trailing-whitespace --all-files || status=1; \
+	pre-commit run end-of-file-fixer --all-files || status=1; \
 	pre-commit run mixed-line-ending --all-files || status=1; \
 	exit $$status
 
 .PHONY: lint
 lint: ## Run all linters and report problems
 	@status=0; \
-	for h in check-merge-conflict check-yaml checkmake shellcheck actionlint; do pre-commit run $$h --all-files || status=1; done; \
+	for h in check-merge-conflict check-case-conflict check-added-large-files check-yaml check-toml detect-private-key gitleaks kata-front-matter-fields example-front-matter-fields checkmake shellcheck actionlint; do pre-commit run $$h --all-files || status=1; done; \
 	$(MAKE) -s check || status=1; \
 	exit $$status
 
@@ -70,8 +71,8 @@ clean: ## Remove the site build output
 # pre-commit (https://pre-commit.com).
 .PHONY: hooks-install
 hooks-install: ## Install local Git hooks
-	pre-commit install --hook-type pre-commit --hook-type commit-msg --hook-type pre-push
+	pre-commit install
 
 .PHONY: hooks-uninstall
 hooks-uninstall: ## Remove local Git hooks
-	pre-commit uninstall --hook-type pre-commit --hook-type commit-msg --hook-type pre-push
+	pre-commit uninstall
