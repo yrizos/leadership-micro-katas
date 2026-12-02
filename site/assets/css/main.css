@@ -432,16 +432,13 @@ h2 {
   list-style: none;
 }
 
-.aside-list svg {
+.aside-list svg,
+.kata-license svg {
   width: 1em;
   height: 1em;
   margin-right: 0.375rem;
   vertical-align: -0.125em;
   fill: currentColor;
-}
-
-.aside-list .external::after {
-  content: " ↗" / "";
 }
 
 /* Running text */
@@ -799,6 +796,7 @@ h2 {
   display: flex;
   justify-content: space-between;
   gap: 1rem;
+  margin-top: 2rem;
   padding-top: 1.5rem;
   border-top: 1px solid var(--color-stone);
 }
@@ -816,8 +814,22 @@ h2 {
 }
 
 .kata-pager-num {
-  color: var(--color-muted);
+  color: var(--color-link);
   font-variant-numeric: tabular-nums;
+}
+
+.kata-license {
+  margin: 1.5rem 0 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--color-stone);
+}
+
+.kata-license a {
+  color: var(--color-ink);
+}
+
+.kata-license a:hover {
+  color: var(--color-link);
 }
 
 @media (max-width: 55.99em) {

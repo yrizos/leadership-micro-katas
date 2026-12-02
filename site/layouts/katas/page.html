@@ -37,5 +37,6 @@
     <a rel="next" href="{{ .RelPermalink }}" aria-label="Next kata: {{ printf "%03d" .Params.number }} {{ index (findRESubmatch $heading .RawContent 1) 0 1 }}"><span class="kata-pager-title">{{ index (findRESubmatch $heading .RawContent 1) 0 1 }} </span><span class="kata-pager-num">{{ printf "%03d" .Params.number }}</span> →</a>
     {{- end }}
   </nav>
+  <p class="kata-license"><a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">{{ partial "icon.html" "creativecommons" }}CC BY-SA 4.0</a></p>
 </div>
 {{ end }}
