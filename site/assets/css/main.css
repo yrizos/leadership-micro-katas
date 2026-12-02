@@ -398,7 +398,7 @@ h2 {
 
 .site-aside {
   grid-area: aside;
-  padding: 2.5rem var(--space-safe-right) calc(3rem + env(safe-area-inset-bottom)) var(--space-safe-left);
+  padding: 1rem var(--space-safe-right) calc(1rem + env(safe-area-inset-bottom)) var(--space-safe-left);
 }
 
 @media (min-width: 56em) {
@@ -430,6 +430,20 @@ h2 {
   margin: 0.5rem 0 0;
   padding: 0;
   list-style: none;
+}
+
+@media (max-width: 55.99em) {
+  .site-aside .label {
+    display: none;
+  }
+
+  .aside-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    column-gap: 1.5rem;
+    margin: 0;
+  }
 }
 
 .aside-list svg,
