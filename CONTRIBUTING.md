@@ -132,7 +132,7 @@ The Makefile targets rely on a few tools. The versions are the ones the project 
 
 Everything worth running before a pull request lives in the Makefile, and `make help` lists the targets.
 
-- `make check` confirms that each kata's `number` matches its filename prefix and is unique, that `behavior` is filled in, and that the file has exactly 1 H1 and exactly 1 bold closing principle.
+- `make check` confirms that each kata's `number` matches its filename prefix and is unique, that `behavior` and `date` are filled in, and that the file has exactly 1 H1 and exactly 1 bold closing principle.
 - `make readme` regenerates the README kata table. Run it after adding, removing, renaming, or retitling a kata, or after changing its `behavior`.
 - `make fix` cleans up trailing whitespace, final newlines, and mixed line endings, and regenerates the README kata table.
 - `make lint` checks for merge conflict markers, case conflicts, large added files, private keys, secrets with [Gitleaks](https://github.com/gitleaks/gitleaks), invalid YAML and TOML, unlisted front matter fields in katas and examples, Makefile problems with [checkmake](https://github.com/mrtazz/checkmake), shell script problems with ShellCheck, and workflow problems with actionlint, then runs `make check`.
