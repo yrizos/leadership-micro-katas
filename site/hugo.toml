@@ -38,11 +38,11 @@ enableRobotsTXT = true
 [[menus.main]]
   name = 'About'
   pageRef = '/about'
-  weight = 10
+  weight = 20
 [[menus.main]]
   name = 'Rationale'
   pageRef = '/rationale'
-  weight = 20
+  weight = 10
 
 [[cascade]]
   [cascade.build]
