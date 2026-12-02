@@ -1,29 +1,47 @@
-.PHONY: help check fix lint readme site pdf hooks-install hooks-uninstall
+MAKEFLAGS += --warn-undefined-variables --no-builtin-rules
+.DEFAULT_GOAL := help
+.DELETE_ON_ERROR:
 
+HUGO_VERSION := 0.169.0
 KATAS := katas/[0-9][0-9][0-9]-*.md
+PORT ?= 1313
+BASE_URL ?=
 
+.PHONY: help
 help:
-	@awk 'BEGIN { FS = ": ## "; if (system("test -t 1") == 0) { c = "\033[36m"; r = "\033[0m" } } /^[a-z\\:-]+: ## / { name = $$1; gsub(/\\/, "", name); printf "%s%-15s%s %s\n", c, name, r, $$2 }' $(MAKEFILE_LIST)
+	@awk 'BEGIN { FS = ":.*## "; if (system("test -t 1") == 0) { c = "\033[36m"; r = "\033[0m" } } /^[a-z-]+:.*## / { printf "%s%-15s%s %s\n", c, $$1, r, $$2 }' $(MAKEFILE_LIST)
+
+.PHONY: tools-check
+tools-check:
+	@missing=; \
+	for tool in hugo weasyprint pre-commit; do \
+		command -v $$tool >/dev/null 2>&1 || missing="$$missing $$tool"; \
+	done; \
+	if [ -n "$$missing" ]; then echo "Missing required tools:$$missing" >&2; exit 1; fi
 
 # Validate the kata frontmatter contract that readme and downstream
 # consumers rely on: number present and matching the filename prefix,
 # behavior present and non-empty, first published date present and
 # non-empty, exactly one H1, and one bold closing principle.
+.PHONY: check
 check: ## Validate kata metadata and format
 	@awk -f scripts/check-katas.awk $(KATAS)
 
-fix: readme ## Fix trailing whitespace and line endings, and regenerate the README kata table
+.PHONY: fix
+fix: tools-check readme ## Fix trailing whitespace and line endings, and regenerate the README kata table
 	@status=0; \
 	pre-commit run trailing-whitespace --all-files || status=1; \
 	pre-commit run mixed-line-ending --all-files || status=1; \
 	exit $$status
 
+.PHONY: lint
 lint: ## Run all linters and report problems
 	@status=0; \
 	for h in check-merge-conflict check-yaml checkmake shellcheck actionlint; do pre-commit run $$h --all-files || status=1; done; \
 	$(MAKE) -s check || status=1; \
 	exit $$status
 
+.PHONY: readme
 readme: ## Regenerate the README kata table
 	@tmp=$$(mktemp); \
 	awk -f scripts/kata-table.awk $(KATAS) > "$$tmp"; \
@@ -31,21 +49,29 @@ readme: ## Regenerate the README kata table
 	if [ -t 1 ]; then printf 'README.md  \033[32m✓\033[0m\n'; else printf 'README.md  ✓\n'; fi; \
 	rm -f "$$tmp"
 
-site: ## Run the Hugo site locally
-	hugo server --source site
+.PHONY: site
+site: tools-check ## Run the Hugo site locally (PORT=1313)
+	hugo server --source site --port $(PORT)
 
 # Build the site, render the print page to a PDF next to it, and drop
 # the print page so it is not published. Pass BASE_URL to override
 # the baseURL in site/hugo.toml.
-pdf: ## Build the site and its PDF
+.PHONY: pdf
+pdf: tools-check ## Build the site and its PDF
 	hugo --source site --minify $(if $(BASE_URL),--baseURL "$(BASE_URL)")
 	weasyprint --pdf-variant pdf/a-3a --custom-metadata site/public/print.html site/public/leadership-micro-katas.pdf
 	rm site/public/print.html
 
+.PHONY: clean
+clean: ## Remove the site build output
+	rm -rf site/public site/resources
+
 # Install/remove the hooks defined in .pre-commit-config.yaml via
 # pre-commit (https://pre-commit.com).
+.PHONY: hooks-install
 hooks-install: ## Install local Git hooks
 	pre-commit install --hook-type pre-commit --hook-type commit-msg
 
+.PHONY: hooks-uninstall
 hooks-uninstall: ## Remove local Git hooks
 	pre-commit uninstall --hook-type pre-commit --hook-type commit-msg
