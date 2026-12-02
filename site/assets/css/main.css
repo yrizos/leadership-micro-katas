@@ -311,6 +311,12 @@ h2 {
   height: 2rem;
 }
 
+@media (max-width: 47.99em) {
+  .site-title img {
+    order: 1;
+  }
+}
+
 @media (min-width: 56em) {
   .site-title {
     flex-direction: column;
