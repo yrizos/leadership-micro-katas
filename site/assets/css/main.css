@@ -277,7 +277,7 @@ h2 {
 @media (min-width: 48em) {
   .site-header-inner {
     flex-direction: row;
-    align-items: baseline;
+    align-items: center;
     justify-content: space-between;
   }
 }
