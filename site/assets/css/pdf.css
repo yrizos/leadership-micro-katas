@@ -12,12 +12,12 @@
   @bottom-center {
     content: counter(page);
     font: 600 8pt "Inter", sans-serif;
-    color: #182522;
+    color: #211E1C;
   }
 }
 
 @page cover {
-  background: #FAF7F0;
+  background: #E5E1DB;
   counter-reset: page 0;
 
   @bottom-center {
@@ -30,7 +30,7 @@ body {
   font-family: "Inter", sans-serif;
   font-size: 11pt;
   line-height: 1.5;
-  color: #46574F;
+  color: #5F5952;
 }
 
 a {
@@ -54,7 +54,7 @@ li + li {
 }
 
 strong {
-  color: #182522;
+  color: #211E1C;
 }
 
 code {
@@ -68,7 +68,7 @@ h2,
 h3 {
   font-weight: 700;
   line-height: 1.25;
-  color: #182522;
+  color: #211E1C;
   break-after: avoid;
 }
 
@@ -107,9 +107,9 @@ h3 {
 blockquote {
   margin: 1em 0;
   padding: 3.5mm 5mm;
-  color: #182522;
-  background: #FAF7F0;
-  border-left: 2px solid #DFD7C8;
+  color: #211E1C;
+  background: #E5E1DB;
+  border-left: 2px solid #918D89;
 }
 
 blockquote p:last-child,
@@ -147,7 +147,7 @@ blockquote ul:last-child {
   margin: 0 0 3mm;
   font-size: 16pt;
   line-height: 1.3;
-  color: #182522;
+  color: #211E1C;
 }
 
 .cover-author {
@@ -207,7 +207,7 @@ blockquote ul:last-child {
   margin-top: 12mm;
   font-size: 8.5pt;
   line-height: 1.6;
-  color: #46574F;
+  color: #5F5952;
 }
 
 .cover-imprint a {
@@ -216,7 +216,7 @@ blockquote ul:last-child {
 
 .cover-imprint .url {
   font-weight: 600;
-  color: #182522;
+  color: #211E1C;
 }
 
 .cover-imprint p {
@@ -241,13 +241,13 @@ td {
   padding: 2.8mm 3mm 2.8mm 0;
   text-align: left;
   vertical-align: top;
-  border-bottom: 1px solid #DFD7C8;
+  border-bottom: 1px solid #E5E1DB;
 }
 
 th {
   font-size: 8.5pt;
   font-weight: 600;
-  color: #46574F;
+  color: #5F5952;
 }
 
 td.number {
@@ -260,7 +260,7 @@ td.title a {
   display: block;
   margin-bottom: 1.5mm;
   font-weight: 600;
-  color: #182522;
+  color: #211E1C;
   text-decoration: none;
 }
 
@@ -289,14 +289,14 @@ td.page a::after {
 .kata .behavior {
   margin: 0 0 7mm;
   font-size: 12pt;
-  color: #46574F;
+  color: #5F5952;
 }
 
 .kata-body {
   margin: 0 0 10mm;
   padding: 6mm 7mm;
-  color: #182522;
-  background: #E6F0EC;
+  color: #211E1C;
+  background: #E5E1DB;
   break-inside: avoid;
 }
 
