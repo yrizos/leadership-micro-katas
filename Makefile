@@ -70,8 +70,8 @@ clean: ## Remove the site build output
 # pre-commit (https://pre-commit.com).
 .PHONY: hooks-install
 hooks-install: ## Install local Git hooks
-	pre-commit install --hook-type pre-commit --hook-type commit-msg
+	pre-commit install --hook-type pre-commit --hook-type commit-msg --hook-type pre-push
 
 .PHONY: hooks-uninstall
 hooks-uninstall: ## Remove local Git hooks
-	pre-commit uninstall --hook-type pre-commit --hook-type commit-msg
+	pre-commit uninstall --hook-type pre-commit --hook-type commit-msg --hook-type pre-push

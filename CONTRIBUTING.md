@@ -120,11 +120,13 @@ docs: add escalation threshold kata
 
 ## Dependencies
 
-The Makefile targets rely on a few tools:
+The Makefile targets rely on a few tools. The versions are the ones the project was last tested with, and `HUGO_VERSION` in the `Makefile` is the Hugo version to match.
 
-- [pre-commit](https://pre-commit.com) runs the checks behind `make fix`, `make lint`, and the Git hooks.
-- [Hugo](https://gohugo.io) builds the site for `make site` and `make pdf`.
-- [WeasyPrint](https://weasyprint.org) renders the PDF for `make pdf`.
+| Tool                                 | Version          | Used for                                   |
+| ------------------------------------ | ---------------- | ------------------------------------------ |
+| [pre-commit](https://pre-commit.com) | 4.7.0            | `make fix`, `make lint`, and the Git hooks |
+| [Hugo](https://gohugo.io)            | 0.169.0 extended | `make site` and `make pdf`                 |
+| [WeasyPrint](https://weasyprint.org) | 70.0             | Rendering the PDF for `make pdf`           |
 
 ## Local Checks
 
@@ -137,9 +139,10 @@ Everything worth running before a pull request lives in the Makefile, and `make 
 - `make site` serves the site locally with Hugo, which reloads the page as files change.
 - `make pdf` builds the site with Hugo and renders its print version to `site/public/leadership-micro-katas.pdf` with WeasyPrint.
 
-Running these by hand is optional, because pre-commit can run the same checks on every commit. `make hooks-install` sets up 2 hook stages:
+Running these by hand is optional, because pre-commit can run the same checks on every commit. `make hooks-install` sets up 3 hook stages:
 
 - `pre-commit` checks the branch name, validates the katas when kata files are staged, and runs the fix and lint hooks behind `make fix` and `make lint`.
 - `commit-msg` checks the commit message with [gitlint](https://jorisroovers.com/gitlint/), configured in `.gitlint`.
+- `pre-push` runs `make pdf`, so a broken site or PDF build is caught before it reaches `main`.
 
 `make hooks-uninstall` removes them again.
