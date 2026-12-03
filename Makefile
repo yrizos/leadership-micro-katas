@@ -10,7 +10,7 @@ TOOLS ?=
 
 .PHONY: help
 help:
-	@awk 'BEGIN { FS = ":.*## "; if (system("test -t 1") == 0) { c = "\033[36m"; r = "\033[0m" } } /^[a-z-]+:.*## / { printf "%s%-15s%s %s\n", c, $$1, r, $$2 }' $(MAKEFILE_LIST)
+	@awk 'BEGIN { FS = ":.*## "; if (system("test -t 1") == 0) { c = "\033[36m"; r = "\033[0m" } } /^[a-z0-9-]+:.*## / { printf "%s%-15s%s %s\n", c, $$1, r, $$2 }' $(MAKEFILE_LIST)
 
 .PHONY: tools-check
 tools-check:
@@ -39,6 +39,7 @@ fix: tools-check readme ## Fix trailing whitespace and line endings, and regener
 	pre-commit run trailing-whitespace --all-files || status=1; \
 	pre-commit run end-of-file-fixer --all-files || status=1; \
 	pre-commit run mixed-line-ending --all-files || status=1; \
+	pre-commit run biome-fix --all-files || status=1; \
 	exit $$status
 
 .PHONY: lint
@@ -46,6 +47,7 @@ lint: ## Run all linters and report problems
 	@status=0; \
 	for h in check-merge-conflict check-case-conflict check-added-large-files check-yaml check-toml detect-private-key kata-front-matter-fields example-front-matter-fields checkmake shellcheck actionlint; do pre-commit run $$h --all-files || status=1; done; \
 	pre-commit run --hook-stage manual gitleaks-history --all-files || status=1; \
+	pre-commit run --hook-stage manual biome-check --all-files || status=1; \
 	$(MAKE) -s check || status=1; \
 	exit $$status
 
@@ -71,6 +73,20 @@ pdf: tools-check ## Build the site and its PDF
 	hugo --source site --minify $(if $(BASE_URL),--baseURL "$(BASE_URL)")
 	weasyprint --pdf-variant pdf/a-3a --custom-metadata site/public/print.html site/public/leadership-micro-katas.pdf
 	rm site/public/print.html
+
+e2e/node_modules: e2e/package-lock.json
+	npm --prefix e2e ci
+	touch $@
+
+# Install the npm packages when they are missing or the lockfile changed,
+# make Playwright fetch Chromium if it is absent, build the site for
+# http://127.0.0.1:4173 and run the tests against it.
+.PHONY: e2e
+e2e: TOOLS := hugo npm python3
+e2e: tools-check e2e/node_modules ## Build the site and run the Playwright end-to-end tests
+	npm --prefix e2e exec -- playwright install chromium
+	hugo --source site --minify --baseURL http://127.0.0.1:4173/
+	npm --prefix e2e test
 
 .PHONY: clean
 clean: ## Remove the site build output

@@ -19,6 +19,24 @@ repos:
         stages: [pre-push]
         pass_filenames: false
         always_run: true
+      - id: e2e
+        name: Playwright end-to-end tests
+        entry: make e2e
+        language: system
+        stages: [pre-push]
+        pass_filenames: false
+        always_run: true
+      - id: biome-fix
+        name: Biome format and lint fixes for e2e
+        entry: e2e/node_modules/.bin/biome check --write --no-errors-on-unmatched
+        language: system
+        files: ^e2e/.+\.ts$
+      - id: biome-check
+        name: Biome format and lint check for e2e
+        entry: e2e/node_modules/.bin/biome check --no-errors-on-unmatched
+        language: system
+        files: ^e2e/.+\.ts$
+        stages: [manual]
       - id: kata-front-matter-fields
         name: Kata front matter has only listed fields
         entry: '\A---\n(?:(?!---\n)[^\n]*\n)*?(?!(?:number|behavior|date) *:)[A-Za-z_][\w-]* *:'

@@ -127,6 +127,8 @@ The Makefile targets rely on a few tools. The versions are the ones the project 
 | [pre-commit](https://pre-commit.com) | 4.7.0            | `make fix`, `make lint`, and the Git hooks |
 | [Hugo](https://gohugo.io)            | 0.169.0 extended | `make site` and `make pdf`                 |
 | [WeasyPrint](https://weasyprint.org) | 70.0             | Rendering the PDF for `make pdf`           |
+| [Node.js](https://nodejs.org)        | 26.11.1 with npm | Playwright and Biome for `make e2e`        |
+| [Python](https://www.python.org)     | 3.15.2           | Serving the site for `make e2e`            |
 
 ## Local Checks
 
@@ -134,15 +136,16 @@ Everything worth running before a pull request lives in the Makefile, and `make 
 
 - `make check` confirms that each kata's `number` matches its filename prefix and is unique, that `behavior` and `date` are filled in, and that the file has exactly 1 H1 and exactly 1 bold closing principle.
 - `make readme` regenerates the README kata table. Run it after adding, removing, renaming, or retitling a kata, or after changing its `behavior`.
-- `make fix` cleans up trailing whitespace, final newlines, and mixed line endings, and regenerates the README kata table.
-- `make lint` checks for merge conflict markers, case conflicts, large added files, private keys, secrets with [Gitleaks](https://github.com/gitleaks/gitleaks), invalid YAML and TOML, unlisted front matter fields in katas and examples, Makefile problems with [checkmake](https://github.com/mrtazz/checkmake), shell script problems with ShellCheck, and workflow problems with actionlint, then runs `make check`.
+- `make fix` cleans up trailing whitespace, final newlines, and mixed line endings, formats the end-to-end tests with [Biome](https://biomejs.dev), and regenerates the README kata table.
+- `make lint` checks for merge conflict markers, case conflicts, large added files, private keys, secrets with [Gitleaks](https://github.com/gitleaks/gitleaks), invalid YAML and TOML, unlisted front matter fields in katas and examples, Makefile problems with [checkmake](https://github.com/mrtazz/checkmake), shell script problems with ShellCheck, workflow problems with actionlint, and formatting and lint problems in the end-to-end tests with Biome, then runs `make check`.
 - `make site` serves the site locally with Hugo, which reloads the page as files change.
 - `make pdf` builds the site with Hugo and renders its print version to `site/public/leadership-micro-katas.pdf` with WeasyPrint.
+- `make e2e` builds the site and runs the [Playwright](https://playwright.dev) tests in `e2e/` against it in Chromium. It installs the npm packages and Chromium itself when they are missing.
 
 Running these by hand is optional, because pre-commit can run the same checks on every commit. `make hooks-install` sets up 3 hook stages:
 
 - `pre-commit` checks the branch name, validates the katas when kata files are staged, and runs the fix and lint hooks behind `make fix` and `make lint`.
 - `commit-msg` checks the commit message with [gitlint](https://jorisroovers.com/gitlint/), configured in `.gitlint`.
-- `pre-push` runs `make pdf`, so a broken site or PDF build is caught before it reaches `main`.
+- `pre-push` runs `make pdf` and `make e2e`, so a broken site, PDF build, or page is caught before it reaches `main`.
 
 `make hooks-uninstall` removes them again.

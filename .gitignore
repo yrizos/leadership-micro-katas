@@ -3,6 +3,11 @@ public/
 resources/_gen/
 .hugo_build.lock
 
+### Playwright ###
+e2e/node_modules/
+e2e/test-results/
+e2e/playwright-report/
+
 # Created by https://www.toptal.com/developers/gitignore/api/macos,visualstudiocode
 # Edit at https://www.toptal.com/developers/gitignore?templates=macos,visualstudiocode
 
