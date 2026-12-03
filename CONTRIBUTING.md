@@ -137,7 +137,15 @@ Everything worth running before a pull request lives in the Makefile, and `make 
 - `make check` confirms that each kata's `number` matches its filename prefix and is unique, that `behavior` and `date` are filled in, and that the file has exactly 1 H1 and exactly 1 bold closing principle.
 - `make readme` regenerates the README kata table. Run it after adding, removing, renaming, or retitling a kata, or after changing its `behavior`.
 - `make fix` cleans up trailing whitespace, final newlines, and mixed line endings, formats the end-to-end tests with [Biome](https://biomejs.dev), and regenerates the README kata table.
-- `make lint` checks for merge conflict markers, case conflicts, large added files, private keys, secrets with [Gitleaks](https://github.com/gitleaks/gitleaks), invalid YAML and TOML, unlisted front matter fields in katas and examples, Makefile problems with [checkmake](https://github.com/mrtazz/checkmake), shell script problems with ShellCheck, workflow problems with actionlint, and formatting and lint problems in the end-to-end tests with Biome, then runs `make check`.
+- `make lint` checks the following, then runs `make check`:
+  - Merge conflict markers, case conflicts, large added files, and private keys.
+  - Secrets, with [Gitleaks](https://github.com/gitleaks/gitleaks).
+  - Invalid YAML and TOML.
+  - Unlisted front matter fields in katas and examples.
+  - Makefile problems, with [checkmake](https://github.com/mrtazz/checkmake).
+  - Shell script problems, with ShellCheck.
+  - Workflow problems, with actionlint.
+  - Formatting and lint problems in the end-to-end tests, with Biome.
 - `make site` serves the site locally with Hugo, which reloads the page as files change.
 - `make pdf` builds the site with Hugo and renders its print version to `site/public/leadership-micro-katas.pdf` with WeasyPrint.
 - `make e2e` builds the site and runs the [Playwright](https://playwright.dev) tests in `e2e/` against it in Chromium. It installs the npm packages and Chromium itself when they are missing.

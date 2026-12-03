@@ -55,8 +55,10 @@ If the moment never came up, that is also worth knowing. Then move on to the nex
 ├── examples/           # 1 example per kata
 ├── docs/
 │   └── rationale.md    # Thinking behind the format
+├── e2e/                # Playwright tests for the site
 ├── scripts/            # Scripts run by the Makefile and the Git hooks
 ├── site/               # The website, built with Hugo
+├── .github/            # CI configuration
 ├── AGENTS.md           # Rules for AI agents working in this repository
 ├── CONTRIBUTING.md     # How to contribute
 ├── LICENSE

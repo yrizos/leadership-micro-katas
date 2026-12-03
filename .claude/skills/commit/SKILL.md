@@ -5,8 +5,6 @@ description: Committing staged changes. Use only when the user asked for a commi
 
 # Commit
 
-Commit only when the user asked for a commit this turn. Earlier approval does not carry over.
-
 ## Sequence
 
 Run immediately before the commit.
@@ -24,4 +22,15 @@ Run immediately before the commit.
 
 ## Message
 
-Follow "Commit Messages" in `CONTRIBUTING.md`. The `gitlint` hook rejects a subject that breaks it. The message describes what is staged, not the agent's memory of the work.
+Follow "Commit Messages" in `CONTRIBUTING.md`. Read `.gitlint` before writing the message and follow its limits. The `gitlint` hook rejects a message that breaks either.
+
+## Scope
+
+Always give the subject a scope. Use the scopes listed in `CONTRIBUTING.md`.
+
+When the staged files span several areas, use the scope of the area the subject is about. Do not list every area touched. Documentation that describes the change takes the scope of that change.
+
+- Playwright tests that also touch the `Makefile`, the hooks config and `CONTRIBUTING.md` use `site`, because the tests cover the site.
+- A `Makefile` change with its `CONTRIBUTING.md` update uses `make`.
+- A new pre-push hook that also touches the `Makefile` and `CONTRIBUTING.md` uses `hooks`.
+- A site PDF feature that also touches the `Makefile` and a workflow uses `site`.
