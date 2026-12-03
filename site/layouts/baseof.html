@@ -3,6 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  {{- if eq .Kind "404" }}
+  <meta name="robots" content="noindex">
+  {{- end }}
   {{- $name := "" }}
   {{- $crumb := "" }}
   {{- if .IsHome }}
@@ -73,8 +76,9 @@
         <a class="site-title" href="{{ site.Home.RelPermalink }}"><img src="{{ "icon-192.png" | relURL }}" alt="" width="50" height="50">{{ site.Title }}</a>
         <nav class="site-nav" aria-label="Main">
           {{ range site.Menus.main }}
-          {{- $active := or ($.IsMenuCurrent "main" .) (and (eq .Name "Katas") (or $.IsHome (eq $.Type "katas"))) }}
-          <a{{ if $active }} aria-current="page"{{ end }} href="{{ .URL }}">{{ .Name }}</a>
+          {{- $current := or ($.IsMenuCurrent "main" .) (and (eq .Name "Katas") $.IsHome) }}
+          {{- $section := and (eq .Name "Katas") (eq $.Type "katas") }}
+          <a{{ if $current }} aria-current="page"{{ else if $section }} aria-current="true"{{ end }} href="{{ .URL }}">{{ .Name }}</a>
           {{ end }}
         </nav>
       </div>

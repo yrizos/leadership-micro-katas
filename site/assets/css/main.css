@@ -214,6 +214,7 @@ h2 {
       "nav main"
       "aside main";
     min-height: 100vh;
+    min-height: 100dvh;
   }
 }
 
@@ -924,6 +925,7 @@ h2 {
   justify-content: center;
   gap: 1.5rem;
   min-height: 100vh;
+  min-height: 100dvh;
   padding: 2rem;
   text-align: center;
 }

@@ -91,6 +91,18 @@ The default audience is technically literate professionals, unless the user spec
 
 New rules must not weaken or override existing ones unless explicitly stated. New sections must define their scope and state precedence where overlap exists.
 
+## Site Markup
+
+Applies to the templates in `site/layouts/`, the stylesheet in `site/assets/css/` and `site/static/site.webmanifest`. These rules add to the other sections and override none of them.
+
+- Heading levels never skip. A styled label that needs heading semantics takes the next level down, not a lower one.
+- Decorative table cells carry `aria-hidden="true"` in every row, including the header row.
+- `aria-current="page"` marks only the current page. A parent section uses `aria-current="true"`.
+- Front matter and params inserted into an HTML string that goes through `safeHTML` pass through `htmlEscape` first.
+- Pages that should not be indexed, such as the 404 page, carry `<meta name="robots" content="noindex">`.
+- The colors in `site.webmanifest` match the `theme-color` meta in `baseof.html`.
+- Full-height layouts declare `min-height: 100vh` and then `min-height: 100dvh`.
+
 ## Pre-commit Hooks
 
 Applies to the hooks in `.pre-commit-config.yaml` and the `make fix` and `make lint` targets.

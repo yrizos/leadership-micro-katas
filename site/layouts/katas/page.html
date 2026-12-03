@@ -15,7 +15,7 @@
   <div class="page-hero">{{ partial "hero.html" (dict
     "label" (printf "Kata %03d" .Params.number)
     "heading" (index (findRESubmatch $heading .RawContent 1) 0 1)
-    "intro" (printf `<p>%s</p>` .Params.behavior)
+    "intro" (printf `<p>%s</p>` (.Params.behavior | htmlEscape))
     "panel" (printf `<p class="eyebrow">Your move</p>%s<div class="kata-steps">%s</div><p class="kata-principle"><strong>%s</strong></p>` $trigger $steps $principle)
   ) }}</div>
   {{- with site.GetPage (printf "/examples/%s" .File.ContentBaseName) }}
